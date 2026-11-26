@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aurora Purnawan – AI builder</title>
+<meta name="description" content="Aurora Purnawan builds iOS apps where language models do real work, including Jared, an AI reading companion on the App Store, and Nova, an on-device language tutor.">
+<meta property="og:title" content="Aurora Purnawan – AI builder">
+<meta property="og:description" content="iOS apps where language models do real work: Jared on the App Store, and Nova, an on-device language tutor.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F7F8FB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141830" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231C2140'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='40' font-weight='700' fill='%23FF7BA5'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+<style>
+  :root {
+    --paper: #F7F8FB;
+    --surface: #FFFFFF;
+    --ink: #1C2140;
+    --ink-soft: #545A73;
+    --rule: #E2E5EE;
+    --berry: #C8235A;        /* strawberry */
+    --on-berry: #FFFFFF;
+    --berry-milk: #FCE4EC;   /* strawberry milk */
+    --frame: #23284A;
+    --screen: #0E1020;
+    --serif: "Literata", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    --sans: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --cjk: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "STSong", serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #141830;
+      --surface: #1C2140;
+      --ink: #ECEDF5;
+      --ink-soft: #A9ADC2;
+      --rule: #2C3256;
+      --berry: #FF7BA5;
+      --on-berry: #141830;
+      --berry-milk: #3A2238;
+      --frame: #2A3060;
+      --screen: #0B0D1A;
+      color-scheme: dark;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+    line-height: 1.65;
+    font-optical-sizing: auto;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .wrap {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 5vw, 3rem);
+  }
+  img, video { max-width: 100%; }
+
+  a { color: inherit; text-decoration-color: var(--berry); text-decoration-thickness: 0.08em; text-underline-offset: 0.18em; }
+  a:hover { color: var(--berry); }
+  :focus-visible { outline: 3px solid var(--berry); outline-offset: 3px; border-radius: 0.3rem; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(3.5rem, 10vw, 8rem) clamp(3rem, 7vw, 5.5rem); }
+  .hero h1 {
+    font-size: clamp(2.75rem, 1.6rem + 5vw, 5.25rem);
+    line-height: 1.02;
+    font-weight: 650;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.55em;
+  }
+  .intro {
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.65rem);
+    line-height: 1.5;
+    max-width: 30em;
+    margin: 0;
+  }
+  .hint {
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    margin: 1.25rem 0 0;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    list-style: none;
+    padding: 0;
+    margin: 2.25rem 0 0;
+    font-family: var(--sans);
+    font-weight: 700;
+  }
+
+  /* Tap-a-word glossary, borrowed from Nova's tap-to-translate */
+  .term { position: relative; display: inline; }
+  .gloss {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 0 0.06em;
+    border-radius: 0.25em;
+    cursor: pointer;
+    text-decoration: underline dotted;
+    text-decoration-color: var(--berry);
+    text-decoration-thickness: 0.11em;
+    text-underline-offset: 0.2em;
+  }
+  .gloss:hover { color: var(--berry); }
+  .gloss[aria-expanded="true"] { background: var(--berry-milk); text-decoration-style: solid; }
+  .card {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.6rem);
+    z-index: 30;
+    display: block;
+    width: min(21rem, calc(100vw - 2.5rem));
+    padding: 1rem 1.15rem 1.05rem;
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-radius: 1rem;
+    box-shadow: 0 18px 40px -18px rgba(20, 24, 48, 0.4);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: left;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(0.35rem);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+  }
+  .card.is-open {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+  .card-hanzi { display: block; font-family: var(--cjk); font-size: 1.9rem; line-height: 1.15; }
+  .card-pinyin { display: block; font-family: var(--sans); font-size: 0.95rem; color: var(--berry); margin: 0.15rem 0 0.55rem; }
+  .card-def { display: block; }
+  .card-link { display: inline-block; margin-top: 0.65rem; font-family: var(--sans); font-weight: 700; font-size: 0.95rem; }
+  @media (max-width: 40rem) {
+    .card {
+      position: fixed;
+      left: 1rem;
+      right: 1rem;
+      top: auto;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      width: auto;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card.is-open { transition: none; transform: none; }
+  }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: clamp(3rem, 7vw, 5rem); border-top: 1px solid var(--rule); }
+  section > h2 {
+    font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem);
+    line-height: 1.15;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    margin: 0 0 clamp(2rem, 4vw, 3rem);
+  }
+
+  /* ---------- Projects ---------- */
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: start;
+  }
+  .project + .project { margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .project-body { max-width: 38rem; }
+  .project--text .project-body { grid-column: 2; }
+  .project h3 {
+    font-size: clamp(1.45rem, 1.25rem + 0.8vw, 1.85rem);
+    line-height: 1.2;
+    font-weight: 650;
+    margin: 0 0 0.35rem;
+  }
+  .project h4 { font-family: var(--sans); font-size: 1rem; font-weight: 700; margin: 1.6rem 0 0.5rem; }
+  .project p { margin: 0; }
+  .project ul { margin: 0; padding-left: 1.15rem; }
+  .project li + li { margin-top: 0.45rem; }
+  .project li::marker { color: var(--berry); }
+  .project .meta { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
+  .project .stack { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); margin-top: 1.4rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 0.85rem 1.2rem;
+    border-radius: 0.8rem;
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
+  .button:hover { background: var(--berry); color: var(--on-berry); }
+  .button--quiet { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--rule); }
+  .button--quiet:hover { background: var(--berry-milk); color: var(--ink); }
+
+  /* Phone frame for screen recordings */
+  .phone {
+    margin: 0;
+    width: min(17rem, 72vw);
+    aspect-ratio: 9 / 19.5;
+    padding: 0.6rem;
+    border-radius: 2.75rem;
+    background: var(--frame);
+    box-shadow: 0 30px 60px -30px rgba(20, 24, 48, 0.55);
+  }
+  .screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 2.2rem;
+    overflow: hidden;
+    background: var(--screen);
+  }
+  .screen video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--screen); }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.6rem;
+    padding: 2rem 1.4rem;
+    text-align: center;
+    background: var(--berry-milk);
+    color: var(--ink);
+  }
+  .phone.is-empty .placeholder { display: flex; }
+  .phone.is-empty video { display: none; }
+  .placeholder-name { font-size: 2.4rem; font-weight: 650; letter-spacing: -0.02em; line-height: 1; }
+  .placeholder-line { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); line-height: 1.4; }
+  .bubble { display: block; height: 1.7rem; border-radius: 1rem; background: var(--surface); }
+  .bubble--tutor { width: 74%; align-self: flex-start; border-bottom-left-radius: 0.3rem; }
+  .bubble--me { width: 50%; align-self: flex-end; border-bottom-right-radius: 0.3rem; background: var(--berry); opacity: 0.85; }
+  .bubble--short { width: 56%; margin-bottom: 1.6rem; }
+
+  @media (max-width: 52rem) {
+    .project { grid-template-columns: minmax(0, 1fr); }
+    .project-media { justify-self: center; }
+    .project--text .project-body { grid-column: auto; }
+  }
+
+  /* ---------- Background ---------- */
+  .timeline { list-style: none; margin: 0; padding: 0; max-width: 54rem; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-block: 1.4rem;
+  }
+  .timeline li + li { border-top: 1px solid var(--rule); }
+  .when { font-family: var(--sans); font-size: 0.95rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; padding-top: 0.25rem; }
+  .timeline h3 { font-size: 1.2rem; line-height: 1.3; font-weight: 650; margin: 0 0 0.3rem; }
+  .timeline p { margin: 0; max-width: 40rem; }
+  .timeline cite { font-style: italic; }
+  @media (max-width: 40rem) {
+    .timeline li { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; }
+  }
+
+  /* ---------- Skills ---------- */
+  .skills { display: grid; gap: 1.1rem; margin: 0; max-width: 54rem; }
+  .skills div { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 1.5rem; }
+  .skills dt { font-family: var(--sans); font-weight: 700; font-size: 1rem; padding-top: 0.15rem; }
+  .skills dd { margin: 0; }
+  @media (max-width: 40rem) {
+    .skills div { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+  }
+
+  /* ---------- Contact ---------- */
+  .email {
+    display: inline-block;
+    font-size: clamp(1.35rem, 1.1rem + 1.2vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  footer { padding-block: 2rem 3rem; font-family: var(--sans); font-size: 0.9rem; color: var(--ink-soft); border-top: 1px solid var(--rule); }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <h1>Aurora Purnawan</h1>
+    <p class="intro">
+      I build iOS apps where language models do real work: an
+      <span class="term"><button class="gloss" type="button" aria-expanded="false" aria-controls="g-device">on-device</button><span class="card" id="g-device"><span class="card-hanzi" lang="zh-Hans">端侧</span><span class="card-pinyin">duān cè</span><span class="card-def">Runs on the phone itself instead of a server. Nova’s tutor uses Apple’s on-device model, so the core chat works offline with no account.</span><a class="card-link" href="#nova">See Nova</a></span></span>
+      language tutor, and a reading companion that turns your reading sessions into
+      <span class="term"><button class="gloss" type="button" aria-expanded="false" aria-controls="g-insights">insights</button><span class="card" id="g-insights"><span class="card-hanzi" lang="zh-Hans">洞察</span><span class="card-pinyin">dòng chá</span><span class="card-def">What Jared writes for each reader: short cards about their reading habits, generated by a Mistral prompt that returns structured JSON.</span><a class="card-link" href="#jared">See Jared</a></span></span>.
+      I trained in food technology, where my thesis put
+      <span class="term"><button class="gloss" type="button" aria-expanded="false" aria-controls="g-milk">strawberry milk</button><span class="card" id="g-milk"><span class="card-hanzi" lang="zh-Hans">草莓牛奶</span><span class="card-pinyin">cǎo méi niú nǎi</span><span class="card-def">The subject of my thesis: how different stabilizers change its physicochemical and sensory properties during storage.</span><a class="card-link" href="#background">See my thesis</a></span></span>
+      through a storage experiment. Now I want to research how language models
+      <span class="term"><button class="gloss" type="button" aria-expanded="false" aria-controls="g-behave">behave</button><span class="card" id="g-behave"><span class="card-hanzi" lang="zh-Hans">行为</span><span class="card-pinyin">xíng wéi</span><span class="card-def">What a model actually does, compared with what it was asked to do. Nova’s tutor has to stay in the target language and in persona on every turn. Measuring and steering that is the research I want to do.</span></span></span>.
+    </p>
+    <p class="hint">Tap an underlined word for a quick definition, the way Nova does.</p>
+    <ul class="links">
+      <li><a href="https://github.com/aurorapurnawan">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/aurorapurnawan/">LinkedIn</a></li>
+      <li><a href="mailto:aurorapurnawann@gmail.com">Email</a></li>
+      <li data-cv hidden><a href="cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </header>
+
+  <section id="work" aria-labelledby="work-title">
+    <h2 id="work-title">Work</h2>
+
+    <!-- PROJECT: Jared (on the App Store). Optional recording: assets/jared-demo.mp4 -->
+    <article class="project" id="jared">
+      <div class="project-media">
+        <figure class="phone is-empty">
+          <div class="screen">
+            <video data-demo="assets/jared-demo" controls playsinline preload="metadata" aria-label="Screen recording of Jared"></video>
+            <div class="placeholder">
+              <span class="placeholder-name">Jared</span>
+              <span class="placeholder-line">Read more, remember more.</span>
+              <span class="placeholder-line">Reading companion for iPhone and iPad</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="project-body">
+        <h3>Jared: Reading Companion</h3>
+        <p class="meta">Team project, May to June 2026. On the App Store for iPhone and iPad.</p>
+        <p>A reading tracker for iOS. Readers log their sessions, then get AI-written insights and quote cards about their reading habits.</p>
+        <h4>What I built</h4>
+        <ul>
+          <li>The “What We’ve Noticed” insights: I designed the Mistral prompt and parsed its structured JSON output into cards that summarize each reader’s habits.</li>
+          <li>The SwiftData layer (Book and ReadingSession models) that session tracking runs on.</li>
+          <li>AI-curated, swipeable quote cards drawn from the reader’s own notes.</li>
+        </ul>
+        <p class="stack">Swift, SwiftData, Mistral API</p>
+        <div class="actions">
+          <a class="button" href="https://apps.apple.com/id/app/jared-reading-companion/id6776974348">View on the App Store</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT: Nova (not released). Add the recording as assets/nova-demo.mp4 -->
+    <article class="project" id="nova">
+      <div class="project-media">
+        <figure class="phone is-empty">
+          <div class="screen">
+            <video data-demo="assets/nova-demo" controls playsinline preload="metadata" aria-label="Screen recording of Nova"></video>
+            <div class="placeholder">
+              <span class="bubble bubble--tutor"></span>
+              <span class="bubble bubble--me"></span>
+              <span class="bubble bubble--tutor bubble--short"></span>
+              <span class="placeholder-name">Nova</span>
+              <span class="placeholder-line">Demo video coming soon</span>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <div class="project-body">
+        <h3>Nova: on-device AI language tutor</h3>
+        <p class="meta">Team project, July to August 2026. Not released on the App Store.</p>
+        <p>Chat with an AI tutor in Mandarin, Korean or Japanese, and tap any word for an instant mini-dictionary. The core experience runs entirely on the device, with no servers or accounts.</p>
+        <h4>What I built</h4>
+        <ul>
+          <li>The tutor, on Apple’s on-device foundation model: the system prompt and conversation rules that keep it in the target language, in persona, and tracking context across turns.</li>
+          <li>An HSK-level classifier that tokenizes Chinese input and scores its vocabulary difficulty against a structured dictionary, then feeds a live difficulty tier back into the prompt so replies match the learner’s level.</li>
+          <li>Conversation persistence with SwiftData.</li>
+        </ul>
+        <p class="stack">Swift, SwiftUI, FoundationModels, NaturalLanguage, SwiftData</p>
+        <div class="actions">
+          <a class="button button--quiet" href="https://github.com/aurorapurnawan/Nova-Documentation">Read the documentation on GitHub</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT: data analysis (text only) -->
+    <article class="project project--text" id="fdc">
+      <div class="project-body">
+        <h3>Food nutrition data analysis</h3>
+        <p class="meta">Data project in MySQL.</p>
+        <p>Loads USDA FoodData Central’s nutrition data into MySQL, turns the raw tables into summary tables with stored procedures, and compares foods by nutrient content, including cosine-similarity and Euclidean-distance comparisons of their energy ratios.</p>
+        <div class="actions">
+          <a class="button button--quiet" href="https://github.com/aurorapurnawan/fdc-data-analysis">View the code on GitHub</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="background" aria-labelledby="background-title">
+    <h2 id="background-title">Background</h2>
+    <ol class="timeline">
+      <li>
+        <span class="when">2026 – now</span>
+        <div>
+          <h3>Apple Developer Academy @ BINUS, Bali</h3>
+          <p>Academy learner. I build a full app for each challenge, frontend and backend in Swift, and take it from idea to working demo.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2025 – now</span>
+        <div>
+          <h3>Freelance project manager</h3>
+          <p>Leading end-to-end development of a website and point-of-sale system that replaces legacy applications, including the migration, data integrity and QA.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2021 – 2025</span>
+        <div>
+          <h3>Indonesia International Institute for Life-Sciences</h3>
+          <p>Food Technology. Thesis: <cite>The Impact of Various Stabilizer to the Physicochemical Properties and Sensorial Characteristics of Strawberry Flavored Milk within Storage Time</cite>, a controlled experiment comparing stabilizers over storage time.</p>
+        </div>
+      </li>
+      <li>
+        <span class="when">2021 – 2025</span>
+        <div>
+          <h3>Private tutor, mathematics and physics</h3>
+          <p>One-to-one lessons for junior high school students.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="skills" aria-labelledby="skills-title">
+    <h2 id="skills-title">Skills</h2>
+    <dl class="skills">
+      <div><dt>Languages</dt><dd>Python, Swift, TypeScript and JavaScript, SQL</dd></div>
+      <div><dt>AI and language models</dt><dd>Apple FoundationModels (on-device), Mistral API, prompt design, structured outputs, applied NLP</dd></div>
+      <div><dt>Apps and web</dt><dd>SwiftUI, SwiftData, Next.js, React, Supabase, Vercel</dd></div>
+      <div><dt>Tools</dt><dd>Claude Code, Jira, Sketch, Apple’s Human Interface Guidelines</dd></div>
+      <div><dt>Practice</dt><dd>55+ LeetCode problems in Python and SQL, including my <a href="https://github.com/aurorapurnawan/leetcode-sql-50">SQL 50 solutions</a></dd></div>
+    </dl>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Get in touch</h2>
+    <a class="email" href="mailto:aurorapurnawann@gmail.com">aurorapurnawann@gmail.com</a>
+    <ul class="links">
+      <li><a href="https://github.com/aurorapurnawan">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/aurorapurnawan/">LinkedIn</a></li>
+      <li data-cv hidden><a href="cv.pdf">CV (PDF)</a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>© 2026 Aurora Purnawan</p>
+</footer>
+
+<script>
+(() => {
+  /* Tap-a-word glossary */
+  const terms = Array.from(document.querySelectorAll('.term'));
+  const sheet = window.matchMedia('(max-width: 40rem)');
+  let openTerm = null;
+
+  function place(card) {
+    card.style.left = '';
+    if (sheet.matches) return;
+    const overflow = card.getBoundingClientRect().right - (window.innerWidth - 16);
+    if (overflow > 0) card.style.left = `${-overflow}px`;
+  }
+
+  function setOpen(term, open) {
+    const button = term.querySelector('.gloss');
+    const card = term.querySelector('.card');
+    button.setAttribute('aria-expanded', String(open));
+    card.classList.toggle('is-open', open);
+    if (open) {
+      openTerm = term;
+      place(card);
+    } else if (openTerm === term) {
+      openTerm = null;
+    }
+  }
+
+  terms.forEach((term) => {
+    const button = term.querySelector('.gloss');
+    const card = term.querySelector('.card');
+    button.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const willOpen = button.getAttribute('aria-expanded') !== 'true';
+      if (openTerm && openTerm !== term) setOpen(openTerm, false);
+      setOpen(term, willOpen);
+    });
+    card.addEventListener('click', (event) => {
+      event.stopPropagation();
+      if (event.target.closest('a')) setOpen(term, false);
+    });
+  });
+
+  document.addEventListener('click', () => { if (openTerm) setOpen(openTerm, false); });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && openTerm) {
+      const button = openTerm.querySelector('.gloss');
+      setOpen(openTerm, false);
+      button.focus();
+    }
+  });
+  window.addEventListener('resize', () => { if (openTerm) place(openTerm.querySelector('.card')); });
+
+  /* Show a file only once it exists next to this page */
+  async function exists(url) {
+    try {
+      const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+      return response.ok;
+    } catch (error) {
+      return false;
+    }
+  }
+
+  /* Screen recordings: assets/<name>.mp4 (or .mov / .webm), plus an optional cover image assets/<name>.jpg.
+     Until a recording exists, the placeholder shows. */
+  document.querySelectorAll('video[data-demo]').forEach(async (video) => {
+    const phone = video.closest('.phone');
+    const base = video.dataset.demo;
+    for (const ext of ['mp4', 'mov', 'webm']) {
+      const url = `${base}.${ext}`;
+      if (await exists(url)) {
+        if (await exists(`${base}.jpg`)) video.poster = `${base}.jpg`;
+        video.src = url;
+        phone.classList.remove('is-empty');
+        return;
+      }
+    }
+  });
+
+  /* CV link appears once cv.pdf is uploaded next to index.html */
+  exists('cv.pdf').then((ok) => {
+    if (ok) document.querySelectorAll('[data-cv]').forEach((el) => { el.hidden = false; });
+  });
+})();
+</script>
+</body>
+</html>
