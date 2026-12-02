@@ -1,42 +1,38 @@
 # Aurora Purnawan – portfolio
 
-A one-page site in a single file, `index.html`. There's no build step, so it runs on any free static host.
+A small static site: no build step, works on GitHub Pages.
 
-## Put it online
+## Files
 
-### GitHub Pages (simplest, since you already use GitHub)
+- `index.html` – main page: headline, project cards, background, skills, contact
+- `nova.html`, `jared.html`, `digitale.html`, `msa.html`, `etl-pipeline.html` – one page per project
+- `styles.css` – all styling, including the readability rules (spacing, line length, colors)
+- `site.js` – shows videos and the CV link once their files exist, and runs the floating contact card
+- `cv.pdf` – your CV (website version, no phone number)
+- `assets/` – images and screen recordings
 
-1. On GitHub, create a new **public** repository named exactly `aurorapurnawan.github.io`.
-2. Click **Add file → Upload files**, drag in `index.html` and the `assets` folder, then click **Commit changes**.
-3. Open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, pick `main` and `/ (root)`, then save.
-4. After a minute or two, the site is live at https://aurorapurnawan.github.io
+## Updating the site
 
-### Vercel (alternative)
+Upload changed files with **Add file → Upload files** in the repository and commit. Files with the same name are replaced. The site updates within a minute or two.
 
-1. Put these files in a GitHub repository (any name).
-2. Sign in at vercel.com with GitHub, choose **Add New → Project**, import the repository and click **Deploy**. No settings are needed.
-3. The site gets a free address like `your-project.vercel.app`.
+To change text, open the page on GitHub, click the pencil icon, edit the words between the tags, and commit.
 
-## Add your screen recordings
+## Screen recordings
 
-- Put each recording in the `assets` folder with these exact lowercase names:
-  - `assets/nova-demo.mp4` for Nova
-  - `assets/jared-demo.mp4` for Jared (optional)
-- The page finds them automatically. Until a file is there, a placeholder shows inside the phone frame.
-- Optional: add a cover image with the same name, such as `assets/nova-demo.jpg`, so the phone frame shows a still before the video plays.
-- `.mp4` plays in every browser. `.mov` also works, but may not play in Chrome on Windows.
-- GitHub's website accepts files up to 25 MB. Raw iPhone recordings are much bigger, so convert them first (the Jared one went from 243 MB to 2.3 MB).
+Put recordings in `assets/` with these exact names. Each page finds its file automatically:
 
-The Jared recording and its cover image are already included.
+- `assets/digitale-demo.mp4` – replaces the "Demo video coming soon" frame on the Digitale page
+- `assets/nova-demo.mp4` – adds a phone-frame video under the image on the Nova page
+- `assets/jared-demo.mp4` – already included
 
-## Your CV
+Optional: a cover image with the same name (for example `assets/digitale-demo.jpg`) shows before the video plays.
+GitHub's website accepts files up to 25 MB, so raw iPhone recordings need converting first.
 
-`cv.pdf` (the version without your phone number) is already included, so the "CV (PDF)" link shows up automatically. To update it, upload a new `cv.pdf` over the old one.
+## Typography rules used
 
-## Add another app
-
-In `index.html`, copy the whole `<article class="project" id="nova">` block, change the text, and give its video a new name, such as `data-demo="assets/myapp-demo"`. Then upload `assets/myapp-demo.mp4`.
-
-## Editing after it's live
-
-Everything stays editable. Open any file in the repository on GitHub, click the pencil icon to edit it (or use **Add file → Upload files** to replace it), then commit. GitHub Pages republishes the site within a minute or two.
+- Body text 17–19 px, line spacing 1.5, left-aligned
+- Lines kept to about 50–75 characters
+- Word spacing is 3.5 times the letter spacing (`--tracking` and `--word-gap` in `styles.css`)
+- Charcoal text on off-white, with a dark version that follows the visitor's device setting
+- Bold for emphasis, never all capitals
+- Headings 25–50% larger than body text
